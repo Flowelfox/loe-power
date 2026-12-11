@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: stable
-      - run: go vet ./... && GOOS=windows go vet ./...
+      - run: go vet ./... && GOOS=windows go vet ./... && GOOS=darwin go vet ./...
       - run: ./build.sh "${GITHUB_REF_NAME}"
       - run: ./dist/loe-power-linux-amd64 --no-cache -f kv
       - env:

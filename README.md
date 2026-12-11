@@ -8,9 +8,20 @@ dependencies: download the file for your system from Releases and run it.
 |---|---|
 | `loe-power-windows-amd64.exe` | Windows 10/11 (normal PCs) |
 | `loe-power-windows-arm64.exe` | Windows on ARM |
+| `loe-power-darwin-arm64` | macOS on Apple Silicon (M1 and newer) |
+| `loe-power-darwin-amd64` | macOS on Intel |
 | `loe-power-linux-amd64` / `-arm64` | Linux |
 
-Double-clicking the `.exe` shows the status for group 2.1 and waits for Enter.
+**Windows:** double-clicking the `.exe` shows the status for group 2.1 and waits for Enter.
+The program is not code-signed, so SmartScreen may warn on first run ("More info" → "Run anyway").
+
+**macOS / Linux:** make it executable and run it from Terminal:
+
+    chmod +x loe-power-darwin-arm64
+    xattr -d com.apple.quarantine loe-power-darwin-arm64   # macOS only: allow an unsigned download
+    ./loe-power-darwin-arm64
+
+Rename it to `loe-power` and move it to a folder in your `PATH` (e.g. `/usr/local/bin`) to use it as a command.
 
 ## Usage
 
@@ -49,7 +60,7 @@ to get the current data from LOE's server. Please poll no more often than every 
 ## Reliability
 
 - The last good response is cached (`%LOCALAPPDATA%\loe-power\last.json` on Windows,
-  `~/.cache/loe-power/last.json` on Linux). If LOE can't be reached, that copy is used and
+  `~/Library/Caches/loe-power/last.json` on macOS, `~/.cache/loe-power/last.json` on Linux). If LOE can't be reached, that copy is used and
   the output says `stale=1` plus the `error`.
 - The time-zone database is built into the program, so Kyiv time and DST are always correct.
 - Outages crossing midnight (`22:00–24:00` then `00:00–01:30`) are merged.
